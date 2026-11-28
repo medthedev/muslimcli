@@ -31,8 +31,6 @@ pub fn create_config() -> io::Result<()> {
     if !config_path.exists() {
         fs::write(&config_path, default_config())?;
         println!("Config file created successfully.");
-    } else {
-        println!("Config file already exists.");
     }
 
     Ok(())

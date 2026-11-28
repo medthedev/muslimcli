@@ -1,5 +1,6 @@
 use crate::{
-    api, config::{create_config, reset_config, set_config},
+    api,
+    config::{create_config, reset_config, set_config},
 };
 use clap::Parser;
 use std::io;
@@ -64,14 +65,10 @@ fn setup() -> io::Result<()> {
     let mut country = String::new();
 
     println!("What is your city name?");
-    io::stdin()
-        .read_line(&mut city)
-        .expect("Failed to read input");
+    io::stdin().read_line(&mut city)?;
 
     println!("What is your country name?");
-    io::stdin()
-        .read_line(&mut country)
-        .expect("Failed to read input");
+    io::stdin().read_line(&mut country)?;
 
     set_config(city, country)
 }
